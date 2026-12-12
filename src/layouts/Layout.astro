@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import logo from '../assets/brand/torchlight-logo.svg';
+import logoHorizontal from '../assets/brand/torchlight-logo-horizontal.svg';
 import { site } from '../config/site';
 
 interface Props {
@@ -69,12 +69,22 @@ const ogImageUrl = new URL('/og.png', Astro.site);
         are added only when the page behind them exists: listing unbuilt
         routes put a 404 on every page of the Sunnyside site. */}
     <header class="border-b border-line">
-      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center">
+      <div class="max-w-6xl mx-auto px-6 h-16 md:h-18 flex items-center">
         <a href="/" class="shrink-0" aria-label={`${site.name} home`}>
-          {/* <img>, not an inlined <svg>: the file is cached across pages, and
-              inlining it twice on one page (header + hero) would duplicate
-              the mask id the LABS knockout depends on. */}
-          <img src={logo.src} alt="" width="146" height="50" class="h-auto w-[146px]" />
+          {/* Horizontal lockup (PLAN.md Q11, option B2): the stacked logo's
+              LABS is ~5px tall at header size; here it is 7.3px on phones and
+              8.7px on desktop. The stacked logo stays primary everywhere else.
+
+              <img>, not an inlined <svg>: the file is cached across pages, and
+              inlining logos would duplicate the mask id the LABS knockout
+              depends on. */}
+          <img
+            src={logoHorizontal.src}
+            alt=""
+            width="196"
+            height="52"
+            class="w-auto h-[44px] md:h-[52px]"
+          />
         </a>
       </div>
     </header>
