@@ -36,3 +36,17 @@ differently. Edit the sources, not the outputs.
 `public/wp-content/uploads/2025/02/Torchlight-Main-Logo-1.png` is kept at its old
 WordPress path on purpose: email signatures load the logo from that URL. Don't move or
 re-optimize it.
+
+## Case studies
+
+One Markdown file per entry in `src/content/work/`; the schema in
+`src/content.config.ts` requires a visible status (`production`, `pilot` or
+`reference-build`). Unapproved entries are named `*.local.md`: they are
+git-ignored, carry `draft: true`, and appear only in `npm run dev`. To publish
+one, rename it to `.md` and set `draft: false`. The Work nav link appears once
+at least one entry is published.
+
+## Meeting booking
+
+`src/config/booking.ts`. Paste a Calendly event URL there and the booking
+section appears on `/contact`; leave it empty and the section is not built.

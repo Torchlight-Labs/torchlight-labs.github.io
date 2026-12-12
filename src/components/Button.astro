@@ -14,9 +14,11 @@ interface Props {
   href: string;
   variant?: 'primary' | 'secondary' | 'on-dark';
   class?: string;
+  /** Marks the link as the current page for assistive tech. */
+  current?: boolean;
 }
 
-const { href, variant = 'primary', class: extra } = Astro.props;
+const { href, variant = 'primary', class: extra, current = false } = Astro.props;
 
 const variants = {
   primary: 'bg-brand-ink text-white hover:bg-brand-deep',
@@ -27,6 +29,7 @@ const variants = {
 
 <a
   href={href}
+  aria-current={current ? 'page' : undefined}
   class:list={[
     'inline-flex items-center justify-center min-h-11 px-5 rounded-md text-sm font-semibold transition-colors',
     variants[variant],

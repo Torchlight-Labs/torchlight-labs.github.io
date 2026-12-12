@@ -79,7 +79,7 @@ const tools = ['OPC UA', 'MQTT', 'Kepware', 'TOP Server', 'Python', 'Docker'];
     <p class="mt-6 max-w-2xl text-lg md:text-xl text-muted leading-relaxed">{site.description}</p>
 
     <div class="mt-10 flex flex-wrap gap-3">
-      <Button href={`mailto:${site.email}`}>Talk to us</Button>
+      <Button href="/contact/">Talk to us</Button>
       <Button href="#what-we-do" variant="secondary">What we do</Button>
     </div>
   </section>
@@ -106,6 +106,12 @@ const tools = ['OPC UA', 'MQTT', 'Kepware', 'TOP Server', 'Python', 'Docker'];
                   </li>
                 ))}
               </ul>
+              <a
+                href={`/services/#${p.id}`}
+                class="mt-6 inline-block text-sm font-semibold text-brand-ink hover:underline underline-offset-4"
+              >
+                More on {p.name.toLowerCase()} <span aria-hidden="true">→</span>
+              </a>
             </article>
           ))
         }

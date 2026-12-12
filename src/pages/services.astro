@@ -1,0 +1,138 @@
+---
+/**
+ * Services: one page, three anchored sections (PLAN.md §3). Platform is a
+ * section here, not its own page (Q4). Split a pillar into its own route
+ * only when it outgrows a section.
+ *
+ * DRAFT COPY (2026-12-12), drawn from the CNC and historian projects:
+ * every list item maps to something built there. Capabilities only: no
+ * clients, outcomes, team size, certifications or partner status. Dan to
+ * confirm or rewrite before cutover.
+ */
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+
+const pillars = [
+  {
+    id: 'engineering',
+    n: '01',
+    name: 'Engineering',
+    line: 'Getting data off the plant floor.',
+    body: 'Controllers, PLCs and sensors already produce the data. The work is getting it out reliably, in a shape the rest of the system can use.',
+    points: [
+      'OPC UA connectivity to PLCs and CNC controllers',
+      'Aggregation through Kepware or TOP Server',
+      'MQTT transport from the plant to the platform',
+      'IoT gateway configuration and topic mapping',
+      'Asset models that mirror the plant: site, zone, machine, device',
+      'Simulators that stand in for live equipment during a pilot',
+    ],
+  },
+  {
+    id: 'analytics',
+    n: '02',
+    name: 'Analytics',
+    line: 'Turning it into decisions.',
+    body: 'Raw telemetry answers nothing on its own. It becomes useful as the numbers operations already track, and as early warning before something breaks.',
+    points: [
+      'Historian: any tag, any time range, with hierarchical tag search',
+      'OEE computed from machine state: availability × performance × quality',
+      'Alarm processing and roll-up from machine to zone to site',
+      'Anomaly detection on vibration, force and spindle load',
+      'Tool-wear forecasting',
+    ],
+  },
+  {
+    id: 'platform',
+    n: '03',
+    name: 'Platform',
+    line: "Putting it in people's hands.",
+    body: 'Operators, engineers and quality teams need different views of the same plant. One platform gives each of them their own.',
+    points: [
+      'Dashboards built per role: operations, engineering, quality',
+      'Access control by team and by site',
+      'Alerts and notifications by email',
+      'Setup kept as scripts, so an environment can be rebuilt and versioned',
+    ],
+  },
+];
+
+const steps = [
+  { name: 'Map', body: 'Which machines, which signals, and who needs to see what.' },
+  { name: 'Model', body: 'Asset hierarchy, device profiles and roles, built to match the plant.' },
+  {
+    name: 'Pilot',
+    body: 'The whole system runs on simulated data, so dashboards and analytics can be judged before anything touches production.',
+  },
+  { name: 'Connect', body: 'The simulator is swapped for live data. The configuration stays the same.' },
+];
+---
+
+<Layout
+  title="Services"
+  description="Engineering, analytics and platform work for industrial data: connectivity, historians, OEE, predictive maintenance and role-based dashboards."
+>
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-16">
+    <p class="eyebrow text-brand-ink">Services</p>
+    <h1 class="mt-4 max-w-3xl text-4xl sm:text-5xl font-bold tracking-tight text-ink-strong leading-[1.05]">
+      Engineering, analytics and platform, built as one system.
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted leading-relaxed">
+      Most plant-data problems run through all three: getting the data, making sense of it, and
+      getting it to the people who act on it. Take on the whole path, or just the part that's missing.
+    </p>
+    <nav aria-label="On this page" class="mt-10 flex flex-wrap gap-3">
+      {
+        pillars.map((p) => (
+          <Button href={`#${p.id}`} variant="secondary">
+            <span class="text-brand-ink mr-2 tabular-nums">{p.n}</span>
+            {p.name}
+          </Button>
+        ))
+      }
+    </nav>
+  </section>
+
+  {
+    pillars.map((p, i) => (
+      <section id={p.id} class:list={['scroll-mt-4 border-t border-line', i % 2 === 0 && 'bg-paper-alt']}>
+        <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-5">
+            <p class="text-sm font-semibold tabular-nums text-brand-ink">{p.n}</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink-strong">{p.name}</h2>
+            <p class="mt-2 text-lg text-ink-strong">{p.line}</p>
+            <p class="mt-4 text-muted leading-relaxed">{p.body}</p>
+          </div>
+          <ul class="md:col-span-7 md:pt-8 divide-y divide-line border-y border-line">
+            {p.points.map((pt) => (
+              <li class="flex gap-4 py-4">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="border-t border-line">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <p class="eyebrow text-brand-ink">How an engagement runs</p>
+      <h2 class="mt-3 max-w-2xl text-2xl md:text-3xl font-bold tracking-tight text-ink-strong">
+        Prove it on simulated data, then connect the real thing.
+      </h2>
+      <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <li class="border-t-4 border-brand pt-5">
+              <p class="text-sm font-semibold tabular-nums text-brand-ink">Step {i + 1}</p>
+              <h3 class="mt-1 text-lg font-bold text-ink-strong">{s.name}</h3>
+              <p class="mt-2 text-muted leading-relaxed">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Layout>

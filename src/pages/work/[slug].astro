@@ -1,0 +1,74 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { getWork, statusLabel } from '../../lib/work';
+
+export async function getStaticPaths() {
+  const entries = await getWork();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Layout title={d.title} description={`${statusLabel[d.status]}. ${d.summary}`} noindex={d.draft}>
+  <article class="max-w-6xl mx-auto px-6 pt-12 pb-20 md:pt-16 md:pb-28">
+    <a href="/work/" class="text-sm font-semibold text-brand-ink hover:underline underline-offset-4">
+      <span aria-hidden="true">←</span> All work
+    </a>
+
+    {
+      d.draft && (
+        <p class="mt-6 rounded-md border border-[#e8c66a] bg-[#fff4d6] px-4 py-3 text-sm text-[#6b4e00]">
+          <strong>Draft, dev only.</strong> Not in production builds and not in git. Approve by
+          renaming the file from <code>.local.md</code> to <code>.md</code> and setting{' '}
+          <code>draft: false</code>.
+        </p>
+      )
+    }
+
+    <header class="mt-8 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-3">
+        <StatusBadge status={d.status} />
+        <span class="text-sm font-medium text-muted">{d.industry}</span>
+      </div>
+      <h1 class="mt-5 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-ink-strong leading-[1.1]">
+        {d.title}
+      </h1>
+      <p class="mt-6 text-lg text-muted leading-relaxed">{d.summary}</p>
+    </header>
+
+    <div class="mt-14 grid gap-12 md:grid-cols-12">
+      <div class="prose-work md:col-span-8">
+        <Content />
+      </div>
+      <aside class="md:col-span-4 md:pt-2">
+        <dl class="space-y-6 rounded-lg border border-line bg-paper-alt p-6">
+          <div>
+            <dt class="eyebrow text-muted">Disciplines</dt>
+            <dd class="mt-2">{d.pillars.join(' · ')}</dd>
+          </div>
+          {
+            d.stack.length > 0 && (
+              <div>
+                <dt class="eyebrow text-muted">Stack</dt>
+                <dd class="mt-2 flex flex-wrap gap-2">
+                  {d.stack.map((t) => (
+                    <span class="rounded-full border border-line bg-paper px-3 py-1 text-sm">{t}</span>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="eyebrow text-muted">Status</dt>
+            <dd class="mt-2">{statusLabel[d.status]}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </article>
+</Layout>

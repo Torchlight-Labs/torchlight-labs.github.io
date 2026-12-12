@@ -58,4 +58,35 @@ html {
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-[0.16em];
   }
+
+  /* Rendered Markdown in case studies. Hand-rolled rather than the
+     typography plugin: four elements, and the plugin's defaults would need
+     overriding to match the tokens anyway. */
+  .prose-work {
+    @apply max-w-[68ch] text-[17px] leading-relaxed;
+  }
+  .prose-work > * + * {
+    @apply mt-5;
+  }
+  .prose-work h2 {
+    @apply mt-12 text-2xl font-bold tracking-tight text-ink-strong;
+  }
+  .prose-work h3 {
+    @apply mt-8 text-lg font-bold text-ink-strong;
+  }
+  .prose-work ul {
+    @apply list-disc pl-5 space-y-2 marker:text-brand;
+  }
+  .prose-work ol {
+    @apply list-decimal pl-5 space-y-2;
+  }
+  .prose-work a {
+    @apply text-brand-ink underline underline-offset-4;
+  }
+  .prose-work strong {
+    @apply font-semibold text-ink-strong;
+  }
+  .prose-work code {
+    @apply rounded bg-paper-alt px-1.5 py-0.5 text-[0.9em];
+  }
 }
