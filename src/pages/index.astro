@@ -4,16 +4,15 @@
  * pillars, contact) so the build has something honest to render. Phase 4
  * redesigns this page; Phase 5 fills it with real positioning copy.
  */
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import logo from '../assets/brand/torchlight-logo.png';
+import logo from '../assets/brand/torchlight-logo.svg';
 import { site } from '../config/site';
 ---
 
 <Layout>
   <section class="max-w-6xl mx-auto px-6 py-24 md:py-32 flex flex-col items-center text-center">
     <h1>
-      <Image src={logo} alt={site.name} width={354} densities={[1, 2]} class="h-auto w-[280px] md:w-[354px]" loading="eager" />
+      <img src={logo.src} alt={site.name} width="354" height="121" class="h-auto w-[280px] md:w-[354px]" />
     </h1>
 
     {/* Measured: at 375px the desktop tracking overflowed the 327px content

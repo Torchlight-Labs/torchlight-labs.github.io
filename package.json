@@ -10,11 +10,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "brand": "node scripts/make-brand.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0"
   }
 }
