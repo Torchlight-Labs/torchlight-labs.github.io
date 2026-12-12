@@ -1,0 +1,45 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# --- AI / agent tooling: local only, never published ---
+# This repo is public. Planning docs, agent instructions, and assistant
+# session state stay on disk and out of history.
+PLAN.md
+CLAUDE.md
+AGENTS.md
+.claude/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurfrules
+.aider*
+.continue/
+.github/copilot-instructions.md
+.codeium/
+*.llm.md
+notes/
+
+# local scratch (previews, contact sheets)
+.scratch/

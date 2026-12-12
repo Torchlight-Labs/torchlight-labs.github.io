@@ -1,0 +1,45 @@
+---
+/**
+ * Scaffold home: content parity with the WordPress placeholder (logo,
+ * pillars, contact) so the build has something honest to render. Phase 4
+ * redesigns this page; Phase 5 fills it with real positioning copy.
+ */
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import logo from '../assets/brand/torchlight-logo.png';
+import { site } from '../config/site';
+---
+
+<Layout>
+  <section class="max-w-6xl mx-auto px-6 py-24 md:py-32 flex flex-col items-center text-center">
+    <h1>
+      <Image src={logo} alt={site.name} width={354} densities={[1, 2]} class="h-auto w-[280px] md:w-[354px]" loading="eager" />
+    </h1>
+
+    {/* Measured: at 375px the desktop tracking overflowed the 327px content
+        box by ~50px and clipped both ends. Below `sm` the line drops to 13px
+        with 0.08em tracking so it fits on one line down to 360px wide.
+        flex-wrap is the backstop under that; the wrapped line then starts
+        with its "|", an accepted cost on <360px screens. */}
+    <p
+      class="mt-10 flex flex-wrap justify-center gap-y-2 text-[13px] sm:text-sm md:text-base font-semibold
+             uppercase tracking-[0.08em] sm:tracking-[0.18em] text-ink-strong"
+    >
+      {
+        site.pillars.map((pillar, i) => (
+          <span class="whitespace-nowrap">
+            {i > 0 && <span class="mx-2 sm:mx-3 text-brand" aria-hidden="true">|</span>}
+            {pillar}
+          </span>
+        ))
+      }
+    </p>
+
+    <p class="mt-12 text-muted">
+      Contact:{' '}
+      <a href={`mailto:${site.email}`} class="text-brand hover:underline underline-offset-4">
+        {site.email}
+      </a>
+    </p>
+  </section>
+</Layout>

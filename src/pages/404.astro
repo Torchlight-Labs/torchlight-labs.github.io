@@ -1,0 +1,27 @@
+---
+/**
+ * GitHub Pages serves /404.html for every unmatched path. Astro emits this
+ * file as dist/404.html, exactly the name Pages looks for. Without it,
+ * visitors get GitHub's own unbranded error page.
+ *
+ * Old WordPress URLs land here after cutover (/wp-login.php, /feed/, …),
+ * except the email-signature logo, which is kept as a real file in public/.
+ */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+
+<Layout title="Page not found" description="This page doesn't exist." noindex>
+  <section class="max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-brand">404</p>
+    <h1 class="mt-3 text-4xl md:text-5xl font-bold text-ink-strong">Page not found</h1>
+    <p class="mt-6 text-muted max-w-prose">
+      The page you were looking for doesn't exist. Try the{' '}
+      <a href="/" class="text-brand hover:underline underline-offset-4">home page</a>, or write
+      to{' '}
+      <a href={`mailto:${site.email}`} class="text-brand hover:underline underline-offset-4">
+        {site.email}
+      </a>.
+    </p>
+  </section>
+</Layout>
