@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 
 /*
  * Absolute URLs. Open Graph needs them, and building them from `site` means
@@ -83,6 +83,9 @@ const onContact = isCurrent('/contact/');
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="generator" content={Astro.generator} />
+
+    {/* Page-specific head content, e.g. structured data on the home page. */}
+    <slot name="head" />
   </head>
 
   <body class="min-h-screen flex flex-col">

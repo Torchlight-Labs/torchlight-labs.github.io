@@ -14,7 +14,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 ---
 
-<Layout title={d.title} description={`${statusLabel[d.status]}. ${d.summary}`} noindex={d.draft}>
+<Layout title={d.title} description={d.description ?? `${statusLabel[d.status]}. ${d.summary}`} noindex={d.draft}>
   <article class="max-w-6xl mx-auto px-6 pt-12 pb-20 md:pt-16 md:pb-28">
     <a href="/work/" class="text-sm font-semibold text-brand-ink hover:underline underline-offset-4">
       <span aria-hidden="true">←</span> All work

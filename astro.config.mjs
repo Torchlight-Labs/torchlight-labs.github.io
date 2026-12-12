@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from './integrations/sitemap.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,6 +13,10 @@ export default defineConfig({
   // output is what keeps the legacy WordPress logo path and every page URL
   // resolving exactly as written.
   site: 'https://torchlightlabs.io',
+
+  // dist/sitemap.xml from every page with a canonical link; also fails the
+  // build on inconsistent canonical/noindex metadata. See the file header.
+  integrations: [sitemap()],
 
   vite: {
     plugins: [tailwindcss()],

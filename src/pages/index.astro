@@ -50,10 +50,50 @@ const pillars = [
   },
 ];
 
+/*
+ * Structured data (schema.org JSON-LD), home page only. Organization tells
+ * search engines the company's name, logo and contact; WebSite supplies the
+ * site name Google shows above results. sameAs lists public profiles once
+ * they exist (Q9). No address or phone: none is published.
+ */
+const home = new URL('/', Astro.site).href;
+const orgId = `${home}#organization`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: site.name,
+      url: home,
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL(site.logoPng.path, Astro.site).href,
+        width: site.logoPng.width,
+        height: site.logoPng.height,
+      },
+      email: site.email,
+      description: site.description,
+      ...(site.profiles.length > 0 ? { sameAs: site.profiles } : {}),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: site.name,
+      url: home,
+      publisher: { '@id': orgId },
+    },
+  ],
+};
+// JSON.stringify doesn't escape "<", so a "</script>" in any value would
+// end the tag early. Escaping it keeps the JSON identical once parsed.
+const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+
 const tools = ['OPC UA', 'MQTT', 'Kepware', 'TOP Server', 'Python', 'Docker'];
 ---
 
 <Layout>
+  <script type="application/ld+json" slot="head" is:inline set:html={jsonLdHtml} />
   {/* ---------------------------------------------------------- hero */}
   <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 md:pt-28 md:pb-28">
     {/* Measured: at 375px the desktop tracking overflowed the 327px content

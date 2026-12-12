@@ -50,3 +50,11 @@ at least one entry is published.
 
 `src/config/booking.ts`. Paste a Calendly event URL there and the booking
 section appears on `/contact`; leave it empty and the section is not built.
+
+## Search engines
+
+`dist/sitemap.xml` is generated after each build from the canonical link in
+every page (`integrations/sitemap.mjs`); pages marked `noindex` are left out.
+The build fails if a page has neither, or claims another page's URL.
+`robots.txt` allows everything and points at the sitemap. The home page
+carries Organization and WebSite structured data built from `src/config/site.ts`.

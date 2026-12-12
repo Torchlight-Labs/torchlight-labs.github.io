@@ -29,6 +29,9 @@ const work = defineCollection({
       .object({
         title: z.string(),
         summary: z.string(),
+        // Search-result snippet. Optional: falls back to the summary, which
+        // is usually longer than the ~160 characters Google shows.
+        description: z.string().max(160).optional(),
         industry: z.string(),
         pillars: z.array(z.enum(['Engineering', 'Analytics', 'Platform'])).min(1),
         stack: z.array(z.string()).default([]),
