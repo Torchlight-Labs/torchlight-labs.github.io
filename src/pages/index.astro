@@ -1,28 +1,67 @@
 ---
 /**
- * Scaffold home: content parity with the WordPress placeholder (logo,
- * pillars, contact) so the build has something honest to render. Phase 4
- * redesigns this page; Phase 5 fills it with real positioning copy.
+ * Home: Phase 4 first draft.
+ *
+ * DRAFT COPY. Written from the projects on disk (PLAN.md §3 outline) ahead
+ * of the positioning answers (Q9). It names capabilities and tools only.
+ * No clients, outcomes, team size or partner status, and no product
+ * names (Q4). Dan to confirm or rewrite before cutover.
+ *
+ * No "selected work" section yet: it appears once /work has entries whose
+ * status and client naming are confirmed (Q8). An empty or placeholder
+ * proof section would claim more than the site can back.
  */
 import Layout from '../layouts/Layout.astro';
-import logo from '../assets/brand/torchlight-logo.svg';
+import Button from '../components/Button.astro';
 import { site } from '../config/site';
+
+const pillars = [
+  {
+    id: 'engineering',
+    name: 'Engineering',
+    line: 'Getting data off the plant floor.',
+    points: [
+      'OPC UA and MQTT connectivity',
+      'Kepware / TOP Server aggregation',
+      'IoT gateways for SCADA systems and CNC controllers',
+      'Asset and device models that match the plant',
+    ],
+  },
+  {
+    id: 'analytics',
+    name: 'Analytics',
+    line: 'Turning it into decisions.',
+    points: [
+      'Historians and time-series trending',
+      'OEE: availability × performance × quality',
+      'Predictive maintenance and anomaly detection',
+      'Tool-wear forecasting',
+    ],
+  },
+  {
+    id: 'platform',
+    name: 'Platform',
+    line: "Putting it in people's hands.",
+    points: [
+      'Dashboards built for each role',
+      'Multi-site access control',
+      'Alerts and branded email notifications',
+    ],
+  },
+];
+
+const tools = ['OPC UA', 'MQTT', 'Kepware', 'TOP Server', 'Python', 'Docker'];
 ---
 
 <Layout>
-  <section class="max-w-6xl mx-auto px-6 py-24 md:py-32 flex flex-col items-center text-center">
-    <h1>
-      <img src={logo.src} alt={site.name} width="354" height="121" class="h-auto w-[280px] md:w-[354px]" />
-    </h1>
-
+  {/* ---------------------------------------------------------- hero */}
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 md:pt-28 md:pb-28">
     {/* Measured: at 375px the desktop tracking overflowed the 327px content
-        box by ~50px and clipped both ends. Below `sm` the line drops to 13px
-        with 0.08em tracking so it fits on one line down to 360px wide.
-        flex-wrap is the backstop under that; the wrapped line then starts
-        with its "|", an accepted cost on <360px screens. */}
+        box by ~50px. Below `sm` the line drops to 13px with 0.08em tracking
+        so it fits on one line down to 360px; flex-wrap is the backstop. */}
     <p
-      class="mt-10 flex flex-wrap justify-center gap-y-2 text-[13px] sm:text-sm md:text-base font-semibold
-             uppercase tracking-[0.08em] sm:tracking-[0.18em] text-ink-strong"
+      class="flex flex-wrap gap-y-2 text-[13px] sm:text-sm font-semibold uppercase
+             tracking-[0.08em] sm:tracking-[0.18em] text-ink-strong"
     >
       {
         site.pillars.map((pillar, i) => (
@@ -34,11 +73,66 @@ import { site } from '../config/site';
       }
     </p>
 
-    <p class="mt-12 text-muted">
-      Contact:{' '}
-      <a href={`mailto:${site.email}`} class="text-brand hover:underline underline-offset-4">
-        {site.email}
-      </a>
-    </p>
+    <h1 class="mt-6 max-w-3xl text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-ink-strong leading-[1.05]">
+      From machine data to decisions.
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg md:text-xl text-muted leading-relaxed">{site.description}</p>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <Button href={`mailto:${site.email}`}>Talk to us</Button>
+      <Button href="#what-we-do" variant="secondary">What we do</Button>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------- pillars */}
+  <section id="what-we-do" class="bg-paper-alt border-y border-line scroll-mt-4">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+      <h2 class="eyebrow text-brand-ink">What we do</h2>
+      <p class="mt-3 max-w-2xl text-2xl md:text-3xl font-bold tracking-tight text-ink-strong">
+        From the controller to the dashboard.
+      </p>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          pillars.map((p) => (
+            <article id={p.id} class="bg-paper border border-line border-t-4 border-t-brand rounded-lg p-6 md:p-8">
+              <h3 class="text-xl font-bold text-ink-strong">{p.name}</h3>
+              <p class="mt-1 text-muted">{p.line}</p>
+              <ul class="mt-6 space-y-3 text-[15px]">
+                {p.points.map((pt) => (
+                  <li class="flex gap-3">
+                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* --------------------------------------------------------- tools */}
+  <section class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+    <div class="md:flex md:items-start md:justify-between md:gap-16">
+      <div class="max-w-md">
+        <h2 class="eyebrow text-brand-ink">How we build</h2>
+        <p class="mt-3 text-2xl md:text-3xl font-bold tracking-tight text-ink-strong">
+          Open standards, proven tools.
+        </p>
+        <p class="mt-4 text-muted">
+          The same configuration runs against a simulator during a pilot and against live
+          controllers in production. Only the data source changes.
+        </p>
+      </div>
+      <ul class="mt-10 md:mt-1 flex flex-wrap gap-2 md:max-w-md md:justify-end">
+        {
+          tools.map((t) => (
+            <li class="px-3 py-1.5 rounded-full border border-line text-sm text-ink">{t}</li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 </Layout>

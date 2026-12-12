@@ -1,25 +1,41 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Brand tokens: scaffold values, refined in Phase 4.
+   Brand tokens.
 
    Colours are read straight from the logo PNG's palette, not
    eyeballed: the flame and LABS box are #1582c7, the wordmark is
    #333333. The email signature uses #0d83c8, which is close but not
    the logo's own blue; the logo wins.
+
+   CONTRAST (WCAG 2.x, measured, not guessed):
+   #1582c7 is only 4.16:1 against white, both ways, so it fails AA
+   for body-size text and for white button labels. It is kept for
+   the logo, decoration and large type (AA large needs 3:1).
+   Text-size blue uses --brand-ink, the same hue darkened to L=37%:
+   5.34:1 on white, 4.93:1 on paper-alt, and 5.34:1 for white on it.
+   On the #333 ground the logo blue is 3.04:1, so accents there use
+   --brand-light, the same hue lightened: 5.40:1.
    ============================================================ */
 @theme {
-  --color-brand: #1582c7;
-  --color-ink: #333333;
-  --color-ink-strong: #1f1f1d;
-  --color-muted: #555451;
-  --color-subtle: #8a8a85;
+  --color-brand: #1582c7;        /* logo, decoration, large type only */
+  --color-brand-ink: #1270ab;    /* links, small text, button fills */
+  --color-brand-deep: #106094;   /* hover/pressed for brand-ink */
+  --color-brand-light: #54b2ed;  /* accents on the dark ground */
+
+  --color-ink: #333333;          /* body text; also the dark ground (as in the logo PDF) */
+  --color-ink-strong: #1f1f1d;   /* headings */
+  --color-muted: #555451;        /* secondary text: 7.57:1 on white */
+  --color-subtle: #8a8a85;       /* 3.47:1: non-text or large text only */
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #b8b8b3; /* 6.34:1 on #333 */
   --color-line: #d9d9d6;
+  --color-line-dark: #4a4a48;
   --color-paper: #ffffff;
   --color-paper-alt: #f4f6f8;
 
-  /* System stack for now. A brand face (self-hosted, no CDN) is a
-     Phase 4 decision, pending PLAN.md Q3 on the wordmark font. */
+  /* System stack for now. A brand face (self-hosted, no CDN) waits on
+     PLAN.md Q3: the wordmark's typeface is unnamed in the Logo.ai files. */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 }
@@ -28,4 +44,18 @@ html {
   color: var(--color-ink);
   background: var(--color-paper);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere, in the brand's text-safe blue. */
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-brand-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  /* Small uppercase label used above headings ("eyebrow"). */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.16em];
+  }
 }
