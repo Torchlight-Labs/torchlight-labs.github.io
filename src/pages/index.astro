@@ -3,9 +3,9 @@
  * Home: Phase 4 first draft.
  *
  * DRAFT COPY. Written from the projects on disk (PLAN.md §3 outline) ahead
- * of the positioning answers (Q9). It names capabilities and tools only.
- * No clients, outcomes, team size or partner status, and no product
- * names (Q4). Dan to confirm or rewrite before cutover.
+ * of the positioning answers (Q9). It names capabilities, tools and our
+ * platform, ForgeView. No clients, outcomes, team size or partner status.
+ * Dan to confirm or rewrite before cutover.
  *
  * No "selected work" section yet: it appears once /work has entries whose
  * status and client naming are confirmed (Q8). An empty or placeholder
@@ -43,9 +43,10 @@ const pillars = [
     name: 'Platform',
     line: "Putting it in people's hands.",
     points: [
+      'ForgeView, our industrial analytics platform',
       'Dashboards built for each role',
       'Multi-site access control',
-      'Alerts and branded email notifications',
+      'Alerts and email notifications',
     ],
   },
 ];
@@ -89,7 +90,7 @@ const jsonLd = {
 // end the tag early. Escaping it keeps the JSON identical once parsed.
 const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
-const tools = ['OPC UA', 'MQTT', 'Kepware', 'TOP Server', 'Python', 'Docker'];
+const tools = ['OPC UA', 'MQTT', 'Kepware', 'TOP Server', 'ForgeView', 'Python', 'Docker'];
 ---
 
 <Layout>

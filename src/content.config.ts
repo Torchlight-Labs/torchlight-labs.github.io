@@ -10,7 +10,6 @@ import { z } from 'astro/zod';
  *     "reference-build", never presented as a client deployment.
  *   - `anonymized: true` means no client name, location, or identifying
  *     equipment makes anywhere in the entry. `client` must then be absent.
- *   - Never name the platform product (PLAN.md Q4).
  *
  * DRAFTS: `draft: true` keeps an entry out of production builds. But this
  * repo is public, so a draft committed to git is still readable on GitHub.
