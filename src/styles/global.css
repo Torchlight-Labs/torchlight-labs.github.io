@@ -89,4 +89,8 @@ html {
   .prose-work code {
     @apply rounded bg-paper-alt px-1.5 py-0.5 text-[0.9em];
   }
+  /* Any image written into Markdown: framed, full column width. */
+  .prose-work img {
+    @apply w-full h-auto rounded-lg border border-line;
+  }
 }

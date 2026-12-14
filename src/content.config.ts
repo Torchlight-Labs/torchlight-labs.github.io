@@ -40,6 +40,12 @@ const solutions = defineCollection({
       order: z.number().default(100),
       draft: z.boolean().default(false),
       cover: image().optional(),
+      // Product screenshots, shown full width: the first under the title,
+      // the rest after the text. Alt describes the image; caption says what
+      // it shows and that it comes from the demo.
+      screenshots: z
+        .array(z.object({ src: image(), alt: z.string(), caption: z.string() }))
+        .default([]),
     }),
 });
 

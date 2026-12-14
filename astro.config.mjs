@@ -18,6 +18,13 @@ export default defineConfig({
   // build on inconsistent canonical/noindex metadata. See the file header.
   integrations: [sitemap()],
 
+  // Images through astro:assets (including Markdown images in solution
+  // pages) get a srcset of widths, so phones don't download 2000px
+  // screenshots. The logos are plain <img src> and unaffected.
+  image: {
+    layout: 'constrained',
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

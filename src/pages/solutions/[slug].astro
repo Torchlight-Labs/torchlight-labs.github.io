@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/Button.astro';
 import DemoBadge from '../../components/DemoBadge.astro';
@@ -13,6 +14,16 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+// Each screenshot links to its full-size image: on a phone the wide
+// screenshots are too small to read inline, and the full image can be
+// pinch-zoomed.
+const shots = await Promise.all(
+  d.screenshots.map(async (s) => ({ ...s, full: (await getImage({ src: s.src, format: 'webp' })).src }))
+);
+const [hero, ...more] = shots;
+// Full container width: 1152px max-w-6xl minus 2 × 24px padding.
+const shotSizes = '(min-width: 1152px) 1104px, calc(100vw - 48px)';
+const shotClass = 'w-full h-auto rounded-lg border border-line';
 ---
 
 <Layout title={d.title} description={d.description ?? d.summary} noindex={d.draft}>
@@ -38,6 +49,19 @@ const d = entry.data;
         )
       }
     </header>
+
+    {
+      hero && (
+        <figure class="mt-12">
+          <a href={hero.full} class="block">
+            <Image src={hero.src} alt={hero.alt} sizes={shotSizes} class={shotClass} loading="eager" />
+          </a>
+          <figcaption class="mt-3 text-sm text-muted">
+            {hero.caption}<span class="md:hidden"> Tap to enlarge.</span>
+          </figcaption>
+        </figure>
+      )
+    }
 
     <div class="mt-14 grid gap-12 md:grid-cols-12">
       <div class="prose-work md:col-span-8">
@@ -77,5 +101,25 @@ const d = entry.data;
         }
       </aside>
     </div>
+
+    {
+      more.length > 0 && (
+        <section class="mt-16 pt-12 border-t border-line">
+          <h2 class="text-2xl font-bold tracking-tight text-ink-strong">Inside the live demo</h2>
+          <div class="mt-8 space-y-12">
+            {more.map((s) => (
+              <figure>
+                <a href={s.full} class="block">
+                  <Image src={s.src} alt={s.alt} sizes={shotSizes} class={shotClass} />
+                </a>
+                <figcaption class="mt-3 text-sm text-muted">
+                  {s.caption}<span class="md:hidden"> Tap to enlarge.</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
   </article>
 </Layout>
