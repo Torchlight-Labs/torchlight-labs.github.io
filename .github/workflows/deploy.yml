@@ -1,0 +1,85 @@
+# Build the Astro site and publish it to GitHub Pages.
+#
+# This repo is the org's Pages site (torchlight-labs.github.io), so the site
+# is served from the root of that host and its root-relative links work
+# before any DNS changes. At the DNS cutover (PLAN.md, Phase 8) the custom
+# domain is set in Settings → Pages and public/CNAME is committed; from then
+# on torchlight-labs.github.io redirects to https://torchlightlabs.io.
+#
+# Never set a `base` or `build.format: 'file'` in astro.config.mjs: the
+# directory-per-route output is what keeps the legacy logo path below, and
+# every page URL, resolving exactly as written.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Re-run a deploy from the Actions tab without an empty commit, e.g. after
+  # changing the custom domain or Enforce HTTPS, which are repo settings.
+  workflow_dispatch:
+
+# Least privilege. The build reads the repo; the deploy mints a Pages
+# deployment and an OIDC token proving it came from this workflow.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. cancel-in-progress is deliberately false: killing a
+# half-finished deploy can leave Pages serving a partial build.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # Same Node as local development.
+          node-version-file: .node-version
+          cache: npm
+
+      - uses: actions/configure-pages@v6
+
+      # `ci`, not `install`: fails loudly if package-lock.json and
+      # package.json disagree, instead of resolving a different dependency
+      # tree than the one built locally.
+      - run: npm ci
+
+      # Also writes dist/sitemap.xml, and fails on inconsistent
+      # canonical/noindex metadata (integrations/sitemap.mjs).
+      - run: npm run build
+
+      # Emails already sent hot-link this exact URL in their signature, so
+      # the file must exist and stay byte-identical forever. Cheaper to fail
+      # here than to find out from a broken logo in someone's inbox.
+      - name: Verify the email-signature logo and core files survived the build
+        run: |
+          logo=dist/wp-content/uploads/2025/02/Torchlight-Main-Logo-1.png
+          test -f "$logo" || { echo "::error::$logo is missing"; exit 1; }
+          echo "5d6cb28ac6e61ec686f1d50d4b763a1178685a26b78173c72feb5252add5963d  $logo" \
+            | sha256sum --check --quiet \
+            || { echo "::error::$logo changed: sent emails hot-link it"; exit 1; }
+          for f in index.html 404.html sitemap.xml robots.txt; do
+            test -f "dist/$f" || { echo "::error::dist/$f is missing"; exit 1; }
+          done
+          echo "Signature logo intact; core files present"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

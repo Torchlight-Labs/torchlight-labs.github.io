@@ -59,3 +59,11 @@ every page (`integrations/sitemap.mjs`); pages marked `noindex` are left out.
 The build fails if a page has neither, or claims another page's URL.
 `robots.txt` allows everything and points at the sitemap. The home page
 carries Organization and WebSite structured data built from `src/config/site.ts`.
+
+## Deploy
+
+Every push to `main` builds and publishes the site with GitHub Actions
+(`.github/workflows/deploy.yml`). This repo is the organization's Pages site,
+so it is served at https://torchlight-labs.github.io/ until the custom domain
+is switched over, after which that address redirects to https://torchlightlabs.io.
+The workflow fails if the email-signature logo is missing or altered.
