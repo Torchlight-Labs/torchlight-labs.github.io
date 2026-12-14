@@ -1,10 +1,13 @@
 # Build the Astro site and publish it to GitHub Pages.
 #
-# This repo is the org's Pages site (torchlight-labs.github.io), so the site
-# is served from the root of that host and its root-relative links work
-# before any DNS changes. At the DNS cutover (PLAN.md, Phase 8) the custom
-# domain is set in Settings → Pages and public/CNAME is committed; from then
-# on torchlight-labs.github.io redirects to https://torchlightlabs.io.
+# This repo is the org's Pages site (torchlight-labs.github.io). Its custom
+# domain is torchlightlabs.io: set in Settings → Pages and mirrored in
+# public/CNAME. torchlight-labs.github.io redirects to it.
+#
+# DNS lives at Gandi, which only holds the zone: the apex A/AAAA records point
+# at GitHub's Pages addresses and `www` CNAMEs to torchlight-labs.github.io.
+# The MX, SPF, DKIM and DMARC records belong to the mail provider and are
+# never touched by a site change.
 #
 # Never set a `base` or `build.format: 'file'` in astro.config.mjs: the
 # directory-per-route output is what keeps the legacy logo path below, and
@@ -58,8 +61,11 @@ jobs:
       # Emails already sent hot-link this exact URL in their signature, so
       # the file must exist and stay byte-identical forever. Cheaper to fail
       # here than to find out from a broken logo in someone's inbox.
-      - name: Verify the email-signature logo and core files survived the build
+      - name: Verify the custom domain, signature logo and core files survived the build
         run: |
+          test -f dist/CNAME || { echo "::error::dist/CNAME is missing"; exit 1; }
+          grep -qx 'torchlightlabs.io' dist/CNAME \
+            || { echo "::error::dist/CNAME says '$(cat dist/CNAME)'"; exit 1; }
           logo=dist/wp-content/uploads/2025/02/Torchlight-Main-Logo-1.png
           test -f "$logo" || { echo "::error::$logo is missing"; exit 1; }
           echo "5d6cb28ac6e61ec686f1d50d4b763a1178685a26b78173c72feb5252add5963d  $logo" \
@@ -68,7 +74,7 @@ jobs:
           for f in index.html 404.html sitemap.xml robots.txt; do
             test -f "dist/$f" || { echo "::error::dist/$f is missing"; exit 1; }
           done
-          echo "Signature logo intact; core files present"
+          echo "CNAME: $(cat dist/CNAME); signature logo intact; core files present"
 
       - uses: actions/upload-pages-artifact@v5
         with:
