@@ -4,7 +4,7 @@ import logoHorizontal from '../assets/brand/torchlight-logo-horizontal.svg';
 import logoInverted from '../assets/brand/torchlight-logo-inverted.svg';
 import Button from '../components/Button.astro';
 import { site } from '../config/site';
-import { getWork } from '../lib/work';
+import { getSolutions } from '../lib/solutions';
 
 interface Props {
   /** Page title; the site name is appended. Omit on the home page. */
@@ -34,17 +34,17 @@ const ogImageUrl = new URL('/og.png', Astro.site);
 
 /*
  * Nav lists only routes that exist in THIS build: listing unbuilt routes put
- * a 404 on every page of the Sunnyside site. Work appears once at least one
- * case study is published (in dev, drafts count, so it can be reviewed).
+ * a 404 on every page of the Sunnyside site. Solutions appears once at least
+ * one solution page is published (in dev, drafts count, so it can be reviewed).
  * About joins when its page is built.
  *
  * Trailing slashes match the directory-per-route output, so GitHub Pages
  * serves the page directly instead of 301-redirecting first.
  */
-const hasWork = (await getWork()).length > 0;
+const hasSolutions = (await getSolutions()).length > 0;
 const nav = [
   { href: '/services/', label: 'Services' },
-  ...(hasWork ? [{ href: '/work/', label: 'Work' }] : []),
+  ...(hasSolutions ? [{ href: '/solutions/', label: 'Solutions' }] : []),
 ];
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);

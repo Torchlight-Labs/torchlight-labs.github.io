@@ -44,6 +44,6 @@ notes/
 # local scratch (previews, contact sheets)
 .scratch/
 
-# Unapproved case studies: never committed (the repo is public).
+# Unapproved solution pages: never committed (the repo is public).
 # Approve by renaming to .md and setting draft: false. See src/content.config.ts.
-src/content/work/*.local.md
+src/content/solutions/*.local.md

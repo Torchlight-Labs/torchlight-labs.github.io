@@ -6,7 +6,7 @@
  * canonical link (indexable) OR `<meta name="robots" content="noindex">`.
  * After the build this reads every HTML file in dist/ and lists each
  * canonical URL. A new page is in the sitemap without anyone remembering
- * to add it; a draft, the 404 page or an empty /work/ never is.
+ * to add it; a draft, the 404 page or an empty /solutions/ never is.
  *
  * The same pass enforces the invariant and FAILS THE BUILD when a page:
  *   - has both a canonical and noindex, or neither;
@@ -15,7 +15,7 @@
  *
  * Hand-rolled instead of @astrojs/sitemap: that one lists routes, so it
  * would need a filter kept in step with every noindex decision (drafts,
- * the empty Work page), which is exactly the drift this avoids.
+ * the empty Solutions page), which is exactly the drift this avoids.
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';

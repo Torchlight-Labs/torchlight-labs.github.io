@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 /**
  * Everything is crawlable: pages that shouldn't be indexed (404, drafts,
- * an empty /work/) say so with a noindex meta tag, which crawlers only see
+ * an empty /solutions/) say so with a noindex meta tag, which crawlers only see
  * if robots.txt lets them fetch the page. Disallowing them here would hide
  * the noindex and could leave a bare URL in the index.
  *

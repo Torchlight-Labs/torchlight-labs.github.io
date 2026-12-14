@@ -37,14 +37,15 @@ differently. Edit the sources, not the outputs.
 WordPress path on purpose: email signatures load the logo from that URL. Don't move or
 re-optimize it.
 
-## Case studies
+## Solutions
 
-One Markdown file per entry in `src/content/work/`; the schema in
-`src/content.config.ts` requires a visible status (`production`, `pilot` or
-`reference-build`). Unapproved entries are named `*.local.md`: they are
-git-ignored, carry `draft: true`, and appear only in `npm run dev`. To publish
-one, rename it to `.md` and set `draft: false`. The Work nav link appears once
-at least one entry is published.
+One Markdown file per solution page in `src/content/solutions/` (schema in
+`src/content.config.ts`). A solution page describes what ForgeView does for one
+kind of operation; `demo: true` adds the "Live demo available" badge and a demo
+button. Unapproved pages are named `*.local.md`: they are git-ignored, carry
+`draft: true`, and appear only in `npm run dev`. To publish one, rename it to
+`.md` and set `draft: false`. The Solutions nav link appears once at least one
+page is published.
 
 ## Meeting booking
 

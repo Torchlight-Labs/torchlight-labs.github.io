@@ -3,49 +3,44 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * Case studies, one Markdown file each in src/content/work/.
+ * Solution pages, one Markdown file each in src/content/solutions/.
  *
- * HONESTY RULES (PLAN.md §3), enforced by the schema where possible:
- *   - `status` is required and is rendered as a visible badge. A demo is a
- *     "reference-build", never presented as a client deployment.
- *   - `anonymized: true` means no client name, location, or identifying
- *     equipment makes anywhere in the entry. `client` must then be absent.
+ * A solution page describes what ForgeView does for one kind of operation,
+ * in the present tense, and offers a live demo. It is NOT a case study:
+ * it never claims a customer runs it, names a client, or cites results.
+ * If a real deployment exists one day, it gets its own case-study
+ * collection with a visible production/pilot status (PLAN.md Q8).
  *
  * DRAFTS: `draft: true` keeps an entry out of production builds. But this
- * repo is public, so a draft committed to git is still readable on GitHub.
- * Unapproved case studies therefore live in `*.local.md` files, which are
- * git-ignored, AND carry `draft: true`. Approving one = rename to `.md`
- * and set `draft: false`. The `.local` suffix is stripped from the URL.
+ * repo will be public, so a draft committed to git is still readable on
+ * GitHub. Unapproved pages therefore live in `*.local.md` files, which are
+ * git-ignored, AND carry `draft: true`. Approving one = rename to `.md` and
+ * set `draft: false`. The `.local` suffix is stripped from the URL.
  */
-const work = defineCollection({
+const solutions = defineCollection({
   loader: glob({
     pattern: '**/*.md',
-    base: './src/content/work',
+    base: './src/content/solutions',
     generateId: ({ entry }) => entry.replace(/(\.local)?\.md$/, ''),
   }),
   schema: ({ image }) =>
-    z
-      .object({
-        title: z.string(),
-        summary: z.string(),
-        // Search-result snippet. Optional: falls back to the summary, which
-        // is usually longer than the ~160 characters Google shows.
-        description: z.string().max(160).optional(),
-        industry: z.string(),
-        pillars: z.array(z.enum(['Engineering', 'Analytics', 'Platform'])).min(1),
-        stack: z.array(z.string()).default([]),
-        status: z.enum(['production', 'pilot', 'reference-build']),
-        client: z.string().optional(),
-        anonymized: z.boolean(),
-        draft: z.boolean().default(false),
-        date: z.coerce.date(),
-        cover: image().optional(),
-        outcomes: z.array(z.string()).optional(),
-      })
-      .refine((d) => !(d.anonymized && d.client), {
-        message: 'An anonymized entry must not name a client',
-        path: ['client'],
-      }),
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      // Search-result snippet. Optional: falls back to the summary, which
+      // is usually longer than the ~160 characters Google shows.
+      description: z.string().max(160).optional(),
+      industry: z.string(),
+      pillars: z.array(z.enum(['Engineering', 'Analytics', 'Platform'])).min(1),
+      stack: z.array(z.string()).default([]),
+      // Shows the "Live demo available" badge and demo call to action.
+      // Only true while a working demo of this solution can be shown.
+      demo: z.boolean().default(false),
+      // Listing order on /solutions/, lowest first.
+      order: z.number().default(100),
+      draft: z.boolean().default(false),
+      cover: image().optional(),
+    }),
 });
 
-export const collections = { work };
+export const collections = { solutions };
