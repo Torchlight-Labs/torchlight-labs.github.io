@@ -63,7 +63,11 @@ carries Organization and WebSite structured data built from `src/config/site.ts`
 ## Deploy
 
 Every push to `main` builds and publishes the site with GitHub Actions
-(`.github/workflows/deploy.yml`). This repo is the organization's Pages site,
-so it is served at https://torchlight-labs.github.io/ until the custom domain
-is switched over, after which that address redirects to https://torchlightlabs.io.
-The workflow fails if the email-signature logo is missing or altered.
+(`.github/workflows/deploy.yml`) to https://torchlightlabs.io. This repo is the
+organization's Pages site, so https://torchlight-labs.github.io/ redirects there.
+The domain is set in Settings → Pages and mirrored in `public/CNAME`; HTTPS is
+enforced. DNS is held at Gandi: the apex A/AAAA records and the `www` CNAME
+point at GitHub, and the mail records are left alone by any site change.
+
+The workflow fails if `CNAME` doesn't name torchlightlabs.io, or if the
+email-signature logo is missing or altered.
