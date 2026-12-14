@@ -32,7 +32,7 @@ export const site = {
   description:
     'Torchlight Labs connects industrial equipment, builds analytics on its data, and delivers them on a platform your teams can use.',
   cta: {
-    heading: "Tell us what you can't see yet.",
+    heading: "Tell us what you can't see yet",
     body: "A line, a plant, or a pile of machine data nobody is looking at. Send a note and we'll talk it through.",
   },
 } as const;
