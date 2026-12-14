@@ -21,16 +21,6 @@ const d = entry.data;
       <span aria-hidden="true">←</span> All solutions
     </a>
 
-    {
-      d.draft && (
-        <p class="mt-6 rounded-md border border-[#e8c66a] bg-[#fff4d6] px-4 py-3 text-sm text-[#6b4e00]">
-          <strong>Draft, dev only.</strong> Not in production builds and not in git. Approve by
-          renaming the file from <code>.local.md</code> to <code>.md</code> and setting{' '}
-          <code>draft: false</code>.
-        </p>
-      )
-    }
-
     <header class="mt-8 max-w-3xl">
       <div class="flex flex-wrap items-center gap-3">
         {d.demo && <DemoBadge />}

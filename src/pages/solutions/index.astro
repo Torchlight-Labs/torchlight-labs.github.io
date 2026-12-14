@@ -51,11 +51,6 @@ const anyDemo = entries.some((e) => e.data.demo);
                 >
                   <div class="flex flex-wrap items-center gap-3">
                     {e.data.demo && <DemoBadge />}
-                    {e.data.draft && (
-                      <span class="rounded-full bg-[#fff4d6] px-3 py-1 text-xs font-semibold text-[#6b4e00]">
-                        Draft · dev only
-                      </span>
-                    )}
                   </div>
                   <p class="mt-5 text-sm font-medium text-muted">{e.data.industry}</p>
                   <h2 class="mt-1 text-xl font-bold text-ink-strong group-hover:text-brand-ink">{e.data.title}</h2>
